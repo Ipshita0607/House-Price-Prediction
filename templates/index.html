@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropVal AI | House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏡 Property Valuation AI</h1>
+        <p>Enter property specifications below to estimate market value</p>
+    </div>
+
+    <form action="/predict" method="POST">
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="GrLivArea">Living Area (sq ft)</label>
+                <input type="number" step="any" id="GrLivArea" name="GrLivArea"
+                       placeholder="e.g., 1650" required>
+            </div>
+
+            <div class="input-group">
+                <label for="OverallQual">Overall Quality (1–10)</label>
+                <input type="number" min="1" max="10" id="OverallQual" name="OverallQual"
+                       placeholder="e.g., 7" required>
+            </div>
+
+            <div class="input-group">
+                <label for="TotalBsmtSF">Basement Area (sq ft)</label>
+                <input type="number" step="any" id="TotalBsmtSF" name="TotalBsmtSF"
+                       placeholder="e.g., 900" required>
+            </div>
+
+            <div class="input-group">
+                <label for="GarageArea">Garage Area (sq ft)</label>
+                <input type="number" step="any" id="GarageArea" name="GarageArea"
+                       placeholder="e.g., 450" required>
+            </div>
+
+            <div class="input-group full-width">
+                <label for="YearBuilt">Year Built</label>
+                <input type="number" min="1800" max="2026" id="YearBuilt" name="YearBuilt"
+                       placeholder="e.g., 2008" required>
+            </div>
+        </div>
+
+        <button type="submit">Calculate Estimated Value</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result-card">
+        <h2>{{ prediction_text }}</h2>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
