@@ -1,10 +1,9 @@
 import os
-from flask import Flask, render_template, request
 import joblib
 import numpy as np
+from flask import Flask, render_template, request
 
-# Point paths to the parent (root) directory
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(
     __name__,
@@ -12,12 +11,11 @@ app = Flask(
     static_folder=os.path.join(BASE_DIR, "static")
 )
 
-# Load model and scaler from root
+# Load trained ML model and scaler
 model = joblib.load(os.path.join(BASE_DIR, "model.pkl"))
 scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
 
 
-@app.route("/api/index")
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -48,12 +46,12 @@ def predict():
             prediction_text=f"Predicted House Price: ${prediction:,.2f}"
         )
 
-    except Exception as e:
+    except Exception:
         return render_template(
             "index.html",
-            prediction_text=f"Error: {e}"
+            prediction_text="Unable to predict. Please check your input values."
         )
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
